@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f2efe9;
+  --foreground: #171717;
+  /* 画面ごとに直接指定している「sans-serif」の代わり。数字だけ --font-digits（layout.tsx）になる */
+  --font-app-sans: var(--font-digits), sans-serif;
+  /* 画面はすべて明るい配色で作っているため、iPadがダークモードでも明るい配色で表示する（120章）。
+     入力欄・プルダウンなどのブラウザ標準の部品も明るい配色になる */
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-digits), var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* 以前はダークモードのとき、文字の基本色を明るい灰色（#ededed）に切り替えていた。
+   各画面のカードは白背景のままのため、色を指定していない文字（トレーニング記録一覧の
+   種目名・重量・回数など）が白地に明るい灰色になり、ほとんど読めなかった（120章で削除） */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-digits), Arial, Helvetica, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
