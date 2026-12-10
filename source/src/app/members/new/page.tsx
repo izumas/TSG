@@ -20,7 +20,7 @@ import {
   nextMemberNumber,
 } from "@/lib/memberNumber";
 
-const supabase = createSupabaseBrowserClient();
+//const supabase = createSupabaseBrowserClient();
 
 // 入会日から次の会員番号（YYMMDD-NN）を作る。読み込めなければ null（空欄のまま手入力してもらう）
 async function fetchNextMemberNumber(joinedDate: string): Promise<string | null> {
@@ -28,6 +28,7 @@ async function fetchNextMemberNumber(joinedDate: string): Promise<string | null>
   if (!prefix) {
     return null;
   }
+  const supabase = createSupabaseBrowserClient();
   const { data, error } = await supabase
     .from("members")
     .select("member_number")
@@ -127,6 +128,8 @@ export default function NewMemberPage() {
       setMessage(parsedBirthMonthDay.error);
       return;
     }
+
+    const supabase = createSupabaseBrowserClient();
 
     setSaving(true);
     setMessage("");
